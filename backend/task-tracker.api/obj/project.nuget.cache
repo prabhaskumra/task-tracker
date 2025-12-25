@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "tlZA32MqaTQ=",
+  "success": true,
+  "projectFilePath": "/Users/prabhaskumra/Documents/GitHub/task-tracker/backend/task-tracker.api/TaskTracker.Api.csproj",
+  "expectedPackageFiles": [
+    "/Users/prabhaskumra/.nuget/packages/microsoft.aspnetcore.openapi/9.0.9/microsoft.aspnetcore.openapi.9.0.9.nupkg.sha512",
+    "/Users/prabhaskumra/.nuget/packages/microsoft.openapi/1.6.17/microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}
