@@ -1,0 +1,20 @@
+{
+  "folders": [
+    {
+        "name": "backend",
+        "path": "./backend"
+    },
+    {
+      "name": "frontend",
+      "path": "./frontend"
+    },
+    {
+        "deployment": "deployment",
+        "path": "./deployment"
+    },
+    {
+      "name": "root",
+      "path": "."
+    },
+  ]
+}
