@@ -5,8 +5,8 @@
         "path": "./backend"
     },
     {
-      "name": "frontend",
-      "path": "./frontend"
+      "name": "angular web client",
+      "path": "./clients/task-tracker.web"
     },
     {
         "deployment": "deployment",
