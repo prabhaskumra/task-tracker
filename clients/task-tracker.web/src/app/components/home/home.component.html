@@ -1,1 +1,99 @@
-<p>home works!</p>
+<div class="container">
+  <!-- Header with Title and Statistics -->
+  <header class="header">
+    <h1>Task Tracker</h1>
+    @if (taskStats$ | async; as stats) {
+      <div class="stats">
+        <span class="stat-badge" [matBadge]="stats.total" matBadgeColor="primary">
+          Total
+        </span>
+        <span class="stat-badge" [matBadge]="stats.completed" matBadgeColor="accent">
+          Completed
+        </span>
+        <span class="stat-badge" [matBadge]="stats.pending" matBadgeColor="warn">
+          Pending
+        </span>
+      </div>
+    }
+  </header>
+
+  <!-- Add Task Form -->
+  <section class="add-task-section">
+    <mat-card>
+      <mat-card-content>
+        <div class="add-task-form">
+          <mat-form-field class="task-input" appearance="outline">
+            <mat-label>New Task</mat-label>
+            <input 
+              matInput 
+              [(ngModel)]="newTaskTitle"
+              (keyup.enter)="addTask()"
+              placeholder="Enter task title..."
+              type="text">
+            <mat-icon matPrefix>add_task</mat-icon>
+          </mat-form-field>
+          <button 
+            mat-raised-button 
+            color="primary"
+            (click)="addTask()"
+            [disabled]="!newTaskTitle.trim()">
+            <mat-icon>add</mat-icon>
+            Add Task
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <!-- Task List -->
+  <section class="task-list">
+    @if (tasks$ | async; as tasks) {
+      @if (tasks.length === 0) {
+        <!-- Empty State -->
+        <div class="empty-state">
+          <mat-icon class="empty-icon">inbox</mat-icon>
+          <h2>No tasks yet!</h2>
+          <p>Add your first task to get started.</p>
+        </div>
+      } @else {
+        <!-- Task Cards -->
+        <div class="tasks">
+          @for (task of tasks; track trackByTaskId($index, task)) {
+            <mat-card class="task-card" [class.completed]="task.isCompleted">
+              <mat-card-content>
+                <div class="task-content">
+                  <div class="task-info">
+                    <mat-icon class="task-icon" [class.completed-icon]="task.isCompleted">
+                      {{ task.isCompleted ? 'check_circle' : 'radio_button_unchecked' }}
+                    </mat-icon>
+                    <span class="task-title" [class.completed-text]="task.isCompleted">
+                      {{ task.title }}
+                    </span>
+                  </div>
+                  <div class="task-actions">
+                    @if (!task.isCompleted) {
+                      <button 
+                        mat-raised-button 
+                        color="primary"
+                        (click)="completeTask(task.id)">
+                        <mat-icon>done</mat-icon>
+                        Complete
+                      </button>
+                    } @else {
+                      <button 
+                        mat-stroked-button 
+                        disabled>
+                        <mat-icon>check</mat-icon>
+                        Completed
+                      </button>
+                    }
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          }
+        </div>
+      }
+    }
+  </section>
+</div>
