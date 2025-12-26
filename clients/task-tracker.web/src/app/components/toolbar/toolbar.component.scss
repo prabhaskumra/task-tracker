@@ -1,0 +1,89 @@
+@use '@angular/material' as mat;
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  .toolbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .app-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .app-name {
+      font: var(--mat-sys-title-large);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .theme-button,
+    .github-button {
+      mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    .github-button {
+      .github-icon {
+        width: 24px;
+        height: 24px;
+        display: block;
+      }
+    }
+  }
+}
+
+// Theme menu styling
+.theme-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .theme-color-preview {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--mat-sys-outline);
+  }
+}
+
+// Responsive design
+@media (max-width: 600px) {
+  .toolbar {
+    .toolbar-content {
+      padding: 0 8px;
+    }
+
+    .toolbar-left {
+      .app-name {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+

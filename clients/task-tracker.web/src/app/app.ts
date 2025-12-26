@@ -1,16 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ToolbarComponent } from './components/toolbar/toolbar.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ToolbarComponent],
   template: `
-    <h1>Welcome to {{ title() }}!</h1>
-
+    <app-toolbar />
     <router-outlet />
   `,
   styles: [],
 })
-export class App {
-  protected readonly title = signal('task-tracker.web');
-}
+export class App {}

@@ -1,0 +1,62 @@
+<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="200" cy="250" r="180" fill="#e6e9f5"/>
+  
+  <!-- Gear decoration left -->
+  <g opacity="0.6">
+    <circle cx="120" cy="320" r="35" fill="#a8bfed" stroke="#8caae6" stroke-width="3" stroke-dasharray="5,5"/>
+    <circle cx="120" cy="320" r="20" fill="none" stroke="#8caae6" stroke-width="2"/>
+    <circle cx="120" cy="320" r="8" fill="#8caae6"/>
+  </g>
+  
+  <!-- Gear decoration left small -->
+  <g opacity="0.5">
+    <circle cx="90" cy="200" r="25" fill="#a8bfed" stroke="#8caae6" stroke-width="2" stroke-dasharray="4,4"/>
+    <circle cx="90" cy="200" r="14" fill="none" stroke="#8caae6" stroke-width="1.5"/>
+    <circle cx="90" cy="200" r="6" fill="#8caae6"/>
+  </g>
+  
+  <!-- Leaf decoration right -->
+  <g opacity="0.7">
+    <ellipse cx="330" cy="180" rx="25" ry="45" fill="#a8bfed" transform="rotate(25 330 180)"/>
+    <ellipse cx="320" cy="200" rx="20" ry="40" fill="#8caae6" transform="rotate(25 320 200)"/>
+    <line x1="315" y1="170" x2="325" y2="210" stroke="#e6e9f5" stroke-width="1.5"/>
+  </g>
+  
+  <!-- Mobile device dark blue back -->
+  <rect x="140" y="100" width="200" height="350" rx="20" fill="#1a1f4d"/>
+  
+  <!-- Mobile device white front -->
+  <rect x="120" y="80" width="200" height="350" rx="20" fill="#ffffff" stroke="#e0e0e0" stroke-width="2"/>
+  
+  <!-- Header area with light gray -->
+  <rect x="140" y="105" width="160" height="50" rx="8" fill="#f5f5f5"/>
+  
+  <!-- Empty checkbox outlines only -->
+  <g id="item1" opacity="0.4">
+    <rect x="140" y="180" width="30" height="30" rx="4" fill="none" stroke="#d0d0d0" stroke-width="2"/>
+    <rect x="180" y="185" width="120" height="20" rx="4" fill="none" stroke="#e5e5e5" stroke-width="2"/>
+  </g>
+  
+  <g id="item2" opacity="0.4">
+    <rect x="140" y="230" width="30" height="30" rx="4" fill="none" stroke="#d0d0d0" stroke-width="2"/>
+    <rect x="180" y="235" width="120" height="20" rx="4" fill="none" stroke="#e5e5e5" stroke-width="2"/>
+  </g>
+  
+  <g id="item3" opacity="0.4">
+    <rect x="140" y="280" width="30" height="30" rx="4" fill="none" stroke="#d0d0d0" stroke-width="2"/>
+    <rect x="180" y="285" width="120" height="20" rx="4" fill="none" stroke="#e5e5e5" stroke-width="2"/>
+  </g>
+  
+  <g id="item4" opacity="0.4">
+    <rect x="140" y="330" width="30" height="30" rx="4" fill="none" stroke="#d0d0d0" stroke-width="2"/>
+    <rect x="180" y="335" width="120" height="20" rx="4" fill="none" stroke="#e5e5e5" stroke-width="2"/>
+  </g>
+  
+  <g id="item5" opacity="0.4">
+    <rect x="140" y="380" width="30" height="30" rx="4" fill="none" stroke="#d0d0d0" stroke-width="2"/>
+    <rect x="180" y="385" width="120" height="20" rx="4" fill="none" stroke="#e5e5e5" stroke-width="2"/>
+  </g>
+  
+
+</svg>

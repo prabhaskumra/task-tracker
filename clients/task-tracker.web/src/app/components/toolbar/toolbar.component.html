@@ -1,0 +1,35 @@
+<mat-toolbar color="primary" class="toolbar">
+  <div class="toolbar-content">
+    <!-- Left: App Logo and Name -->
+    <div class="toolbar-left">
+      <img src="assets/task-square-svgrepo-com.svg" alt="Task Tracker" class="app-logo">
+      <span class="app-name">Task Tracker</span>
+    </div>
+
+    <!-- Right: Theme Selector and GitHub -->
+    <div class="toolbar-right">
+      <!-- Theme Selector -->
+      <button mat-icon-button [matMenuTriggerFor]="themeMenu" class="theme-button">
+        <mat-icon>palette</mat-icon>
+      </button>
+      
+      <mat-menu #themeMenu="matMenu">
+        @for (theme of themes; track theme.value) {
+          <button mat-menu-item (click)="selectTheme(theme.value)">
+            <span class="theme-menu-item">
+              <span class="theme-color-preview" 
+                    [style.background-color]="theme.primaryColor">
+              </span>
+              {{ theme.label }}
+            </span>
+          </button>
+        }
+      </mat-menu>
+
+      <!-- GitHub Link -->
+      <a href="https://github.com/prabhaskumra/task-tracker" target="_blank" mat-icon-button class="github-button">
+        <img src="assets/github-mark-white.png" alt="GitHub" class="github-icon">
+      </a>
+    </div>
+  </div>
+</mat-toolbar>

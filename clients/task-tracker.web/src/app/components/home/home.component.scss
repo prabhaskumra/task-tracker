@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 .container {
   max-width: 800px;
   margin: 0 auto;
@@ -10,10 +12,9 @@
   margin-bottom: 32px;
 
   h1 {
-    font-size: 2.5rem;
+    font: var(--mat-sys-display-small);
     margin: 0 0 16px 0;
     color: var(--mat-sys-primary);
-    font-weight: 500;
   }
 
   .stats {
@@ -23,11 +24,11 @@
     flex-wrap: wrap;
 
     .stat-badge {
-      font-size: 1rem;
-      font-weight: 500;
+      font: var(--mat-sys-label-large);
       padding: 8px 16px;
       border-radius: 20px;
       background-color: var(--mat-sys-surface-container);
+      color: var(--mat-sys-on-surface-variant);
     }
   }
 }
@@ -66,22 +67,21 @@
     padding: 60px 20px;
     color: var(--mat-sys-on-surface-variant);
 
-    .empty-icon {
-      font-size: 80px;
-      width: 80px;
-      height: 80px;
-      color: var(--mat-sys-outline);
-      margin-bottom: 16px;
+    .empty-image {
+      max-width: 200px;
+      width: 100%;
+      height: auto;
+      margin-bottom: 24px;
+      border-radius: 12px;
     }
 
     h2 {
-      font-size: 1.5rem;
+      font: var(--mat-sys-headline-small);
       margin: 0 0 8px 0;
-      font-weight: 400;
     }
 
     p {
-      font-size: 1rem;
+      font: var(--mat-sys-body-large);
       margin: 0;
     }
   }
@@ -137,7 +137,7 @@
       }
 
       .task-title {
-        font-size: 1rem;
+        font: var(--mat-sys-body-large);
         word-break: break-word;
         flex: 1;
 
@@ -166,14 +166,14 @@
 
   .header {
     h1 {
-      font-size: 2rem;
+      font: var(--mat-sys-display-small);
     }
 
     .stats {
       gap: 12px;
 
       .stat-badge {
-        font-size: 0.875rem;
+        font: var(--mat-sys-label-medium);
         padding: 6px 12px;
       }
     }
@@ -205,4 +205,3 @@
     }
   }
 }
-
