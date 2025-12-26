@@ -9,19 +9,27 @@ namespace TaskTracker.Api.Controllers;
 public class TasksController : ControllerBase
 {
     private readonly ITaskService _taskService;
+    private readonly ILogger<TasksController> _logger;
 
-    public TasksController(ITaskService taskService)
+    public TasksController(ITaskService taskService, ILogger<TasksController> logger)
     {
         _taskService = taskService;
+        _logger = logger;
     }
 
     /// <summary>
     /// Helper method to extract the session ID from the current HTTP context
-    /// Ensures session is loaded and initialized
+    /// Uses custom header if available, otherwise falls back to session
     /// </summary>
     private string GetSessionId()
     {
-        // Access session to ensure it's loaded/created
+        // Try to get client ID from custom header first (more reliable than cookies)
+        if (HttpContext.Request.Headers.TryGetValue("X-Client-ID", out var clientId) && !string.IsNullOrEmpty(clientId))
+        {
+            return clientId.ToString();
+        }
+        
+        // Fallback to session cookie
         HttpContext.Session.SetString("init", "true");
         return HttpContext.Session.Id;
     }
@@ -53,6 +61,7 @@ public class TasksController : ControllerBase
     {
         var sessionId = GetSessionId();
         var success = _taskService.ToggleTaskCompletion(id, sessionId);
+        
         if (!success)
             return NotFound($"Task with id {id} not found");
 
@@ -65,6 +74,7 @@ public class TasksController : ControllerBase
     {
         var sessionId = GetSessionId();
         var success = _taskService.DeleteTask(id, sessionId);
+        
         if (!success)
             return NotFound($"Task with id {id} not found");
 

@@ -131,6 +131,31 @@ fi
 # Navigate to frontend directory
 cd "$FRONTEND_PATH"
 
+# FORCE CLEAN - Remove all build artifacts and node_modules cache
+echo -e "${YELLOW}Cleaning build artifacts and cache...${NC}"
+rm -rf dist/
+rm -rf .angular/
+rm -rf node_modules/.cache/
+echo -e "${GREEN}✓ Build artifacts cleaned${NC}"
+
+# Update environment.ts with actual backend URL (hardcode for production build)
+BACKEND_URL="https://${BACKEND_APP_NAME}.azurewebsites.net"
+echo -e "${YELLOW}Updating environment.ts with backend URL: $BACKEND_URL${NC}"
+
+cat > "src/environments/environment.ts" << EOF
+export const environment = {
+  production: true,
+  apiUrl: '${BACKEND_URL}/tasks'
+};
+EOF
+
+echo -e "${GREEN}✓ Environment configuration updated${NC}"
+
+# Display the updated environment file for verification
+echo -e "${YELLOW}Current environment.ts:${NC}"
+cat "src/environments/environment.ts"
+echo ""
+
 # Install dependencies
 echo -e "${YELLOW}Installing npm dependencies...${NC}"
 # Use npm install instead of npm ci to allow package-lock.json updates
@@ -179,6 +204,14 @@ az webapp config set \
     --startup-file "pm2 serve /home/site/wwwroot --no-daemon --spa"
 
 echo -e "${GREEN}✓ Static site hosting configured${NC}"
+
+# Restart the app to clear any server-side cache
+echo -e "${YELLOW}Restarting app to clear cache...${NC}"
+az webapp restart \
+    --resource-group "$RESOURCE_GROUP" \
+    --name "$FRONTEND_APP_NAME"
+
+echo -e "${GREEN}✓ App restarted${NC}"
 
 # Get the app URL
 APP_URL="https://${FRONTEND_APP_NAME}.azurewebsites.net"

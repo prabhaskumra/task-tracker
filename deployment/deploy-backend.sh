@@ -113,7 +113,10 @@ if ! az webapp show --name "$BACKEND_APP_NAME" --resource-group "$RESOURCE_GROUP
     az webapp config appsettings set \
         --name "$BACKEND_APP_NAME" \
         --resource-group "$RESOURCE_GROUP" \
-        --settings ASPNETCORE_ENVIRONMENT="Production" WEBSITE_RUN_FROM_PACKAGE="1" \
+        --settings \
+            ASPNETCORE_ENVIRONMENT="Production" \
+            WEBSITE_RUN_FROM_PACKAGE="1" \
+            CORS_ORIGINS="https://${FRONTEND_APP_NAME}.azurewebsites.net" \
         --output none
     
     # Enable HTTPS only
@@ -175,6 +178,21 @@ az webapp deploy \
     --async false
 
 echo -e "${GREEN}✓ Backend deployed successfully${NC}"
+
+# Update CORS settings after deployment
+echo -e "${YELLOW}Configuring CORS settings...${NC}"
+FRONTEND_APP_NAME="${FRONTEND_APP_NAME:-}"
+if [ -n "$FRONTEND_APP_NAME" ]; then
+    FRONTEND_URL="https://${FRONTEND_APP_NAME}.azurewebsites.net"
+    az webapp config appsettings set \
+        --name "$BACKEND_APP_NAME" \
+        --resource-group "$RESOURCE_GROUP" \
+        --settings CORS_ORIGINS="$FRONTEND_URL" \
+        --output none
+    echo -e "${GREEN}✓ CORS configured for: $FRONTEND_URL${NC}"
+else
+    echo -e "${YELLOW}⚠️  FRONTEND_APP_NAME not set, skipping CORS configuration${NC}"
+fi
 
 # Get the app URL
 APP_URL="https://${BACKEND_APP_NAME}.azurewebsites.net"

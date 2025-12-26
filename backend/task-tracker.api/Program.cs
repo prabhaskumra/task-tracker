@@ -19,13 +19,22 @@ builder.Services.AddSession(options =>
     options.IdleTimeout = TimeSpan.FromMinutes(30); // Session timeout
     options.Cookie.HttpOnly = true; // Security: prevent JavaScript access
     options.Cookie.IsEssential = true; // Required for GDPR compliance
-    options.Cookie.SameSite = SameSiteMode.Lax; // Allow same-site cross-origin (works with HTTP)
-    options.Cookie.SecurePolicy = CookieSecurePolicy.None; // Allow HTTP in development
+    options.Cookie.SameSite = SameSiteMode.None; // CRITICAL: Required for cross-site requests in Azure
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // HTTPS only in production
+    options.Cookie.Name = ".TaskTracker.Session"; // Custom name for debugging
 });
 
-// Add CORS - Read allowed origins from appsettings
+// Add CORS - Read allowed origins from appsettings AND environment
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() 
                      ?? Array.Empty<string>();
+
+// Also check environment variable for additional origins (useful for Azure deployment)
+var envCorsOrigins = builder.Configuration["CORS_ORIGINS"];
+if (!string.IsNullOrEmpty(envCorsOrigins))
+{
+    var envOrigins = envCorsOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    allowedOrigins = allowedOrigins.Concat(envOrigins).Distinct().ToArray();
+}
 
 builder.Services.AddCors(options =>
 {
