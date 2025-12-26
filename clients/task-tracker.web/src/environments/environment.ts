@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:5089/tasks'
+  apiUrl: 'https://task-tracker-api-pk.azurewebsites.net/tasks'
 };
 

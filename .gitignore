@@ -119,4 +119,9 @@ jspm_packages/
 # Deployment
 deployment/secrets/
 deployment/*.secret.*
+deployment/.env
+*.zip
+publish/
+backend-deploy.zip
+frontend-deploy.zip
 
