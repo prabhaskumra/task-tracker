@@ -29,6 +29,29 @@
       border-radius: 20px;
       background-color: var(--mat-sys-surface-container);
       color: var(--mat-sys-on-surface-variant);
+      transition: all 0.3s ease;
+
+      &.clickable {
+        cursor: pointer;
+        user-select: none;
+
+        &:hover {
+          background-color: var(--mat-sys-surface-container-high);
+          transform: translateY(-2px);
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+
+        &.active {
+          background-color: var(--mat-sys-primary-container);
+          color: var(--mat-sys-on-primary-container);
+          font-weight: 600;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+      }
     }
   }
 }
@@ -186,8 +209,7 @@
 
   .task-card {
     .task-content {
-      flex-direction: column;
-      align-items: flex-start;
+      gap: 8px;
     }
   }
 }

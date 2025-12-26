@@ -4,13 +4,34 @@
     <h1>Task Tracker</h1>
     @if (taskStats$ | async; as stats) {
       <div class="stats">
-        <span class="stat-badge" [matBadge]="stats.total" matBadgeColor="primary">
-          Total
+        <span 
+          class="stat-badge clickable" 
+          [class.active]="(currentFilter$ | async) === 'all'"
+          [matBadge]="stats.total" 
+          matBadgeColor="primary"
+          (click)="setFilter('all')"
+          matTooltip="Show all tasks"
+          matTooltipPosition="below">
+          All
         </span>
-        <span class="stat-badge" [matBadge]="stats.completed" matBadgeColor="accent">
+        <span 
+          class="stat-badge clickable" 
+          [class.active]="(currentFilter$ | async) === 'completed'"
+          [matBadge]="stats.completed" 
+          matBadgeColor="accent"
+          (click)="setFilter('completed')"
+          matTooltip="Show completed tasks"
+          matTooltipPosition="below">
           Completed
         </span>
-        <span class="stat-badge" [matBadge]="stats.pending" matBadgeColor="warn">
+        <span 
+          class="stat-badge clickable" 
+          [class.active]="(currentFilter$ | async) === 'pending'"
+          [matBadge]="stats.pending" 
+          matBadgeColor="warn"
+          (click)="setFilter('pending')"
+          matTooltip="Show pending tasks"
+          matTooltipPosition="below">
           Pending
         </span>
       </div>
@@ -63,13 +84,13 @@
               <mat-card-content>
                 <div class="task-content">
                   <div class="task-info">
-                    <!-- Complete button as leading element -->
+                    <!-- Toggle completion button -->
                     @if (!task.isCompleted) {
                       <button 
                         mat-icon-button 
                         color="primary"
-                        (click)="completeTask(task.id)"
-                        matTooltip="Complete"
+                        (click)="toggleTaskCompletion(task.id)"
+                        matTooltip="Mark as complete"
                         matTooltipPosition="above"
                         class="task-complete-btn">
                         <mat-icon>radio_button_unchecked</mat-icon>
@@ -77,9 +98,10 @@
                     } @else {
                       <button 
                         mat-icon-button 
-                        disabled
-                        matTooltip="Completed"
-                        matTooltipPosition="right"
+                        color="accent"
+                        (click)="toggleTaskCompletion(task.id)"
+                        matTooltip="Mark as incomplete"
+                        matTooltipPosition="above"
                         class="task-complete-btn completed">
                         <mat-icon>check_circle</mat-icon>
                       </button>

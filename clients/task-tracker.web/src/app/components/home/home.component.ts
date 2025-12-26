@@ -10,7 +10,10 @@ import { MatBadgeModule } from '@angular/material/badge';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TaskService } from '../../services/task.service';
 import { TaskItem } from '../../models/task.model';
-import { Observable, map } from 'rxjs';
+import { Observable, map, combineLatest } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
+
+type TaskFilter = 'all' | 'completed' | 'pending';
 
 interface TaskStats {
   total: number;
@@ -37,20 +40,57 @@ interface TaskStats {
 export class HomeComponent {
   private taskService = inject(TaskService);
   
-  // Observable of tasks from service
-  tasks$ = this.taskService.tasks$;
+  // Filter state
+  private filterSubject = new BehaviorSubject<TaskFilter>('all');
+  currentFilter$ = this.filterSubject.asObservable();
+  
+  // Observable of all tasks from service
+  private allTasks$ = this.taskService.tasks$;
+  
+  // Filtered tasks based on current filter
+  tasks$: Observable<TaskItem[]> = combineLatest([
+    this.allTasks$,
+    this.currentFilter$
+  ]).pipe(
+    map(([tasks, filter]) => {
+      switch (filter) {
+        case 'completed':
+          return tasks.filter(t => t.isCompleted);
+        case 'pending':
+          return tasks.filter(t => !t.isCompleted);
+        default:
+          return tasks;
+      }
+    })
+  );
   
   // Property for new task input
   newTaskTitle = '';
   
-  // Computed stats observable
-  taskStats$: Observable<TaskStats> = this.tasks$.pipe(
+  // Computed stats observable (always shows all tasks stats)
+  taskStats$: Observable<TaskStats> = this.allTasks$.pipe(
     map(tasks => ({
       total: tasks.length,
       completed: tasks.filter(t => t.isCompleted).length,
       pending: tasks.filter(t => !t.isCompleted).length
     }))
   );
+
+  /**
+   * Set the task filter
+   */
+  setFilter(filter: TaskFilter): void {
+    this.filterSubject.next(filter);
+  }
+
+  /**
+   * Check if a filter is currently active
+   */
+  isFilterActive(filter: TaskFilter): Observable<boolean> {
+    return this.currentFilter$.pipe(
+      map(current => current === filter)
+    );
+  }
 
   /**
    * Add a new task
@@ -73,13 +113,13 @@ export class HomeComponent {
   }
 
   /**
-   * Mark a task as complete
+   * Toggle task completion status (complete <-> incomplete)
    */
-  completeTask(id: number): void {
+  toggleTaskCompletion(id: number): void {
     this.taskService.completeTask(id).subscribe({
       error: (error) => {
-        console.error('Failed to complete task:', error);
-        alert('Failed to complete task. Please try again.');
+        console.error('Failed to toggle task completion:', error);
+        alert('Failed to update task. Please try again.');
       }
     });
   }

@@ -40,19 +40,21 @@ public class TaskService : ITaskService
         // Lock on the specific session's task list for modifications
         lock (tasks)
         {
-            tasks.Add(task);
+            // Insert at the beginning (index 0) so new tasks appear at the top
+            tasks.Insert(0, task);
         }
         
         return task;
     }
 
-    public bool CompleteTask(int id, string sessionId)
+    public bool ToggleTaskCompletion(int id, string sessionId)
     {
         var task = GetTaskById(id, sessionId);
         if (task == null)
             return false;
 
-        task.IsCompleted = true;
+        // Toggle between completed and incomplete
+        task.IsCompleted = !task.IsCompleted;
         return true;
     }
 

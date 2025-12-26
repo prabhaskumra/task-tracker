@@ -52,7 +52,7 @@ public class TasksController : ControllerBase
     public IActionResult CompleteTask(int id)
     {
         var sessionId = GetSessionId();
-        var success = _taskService.CompleteTask(id, sessionId);
+        var success = _taskService.ToggleTaskCompletion(id, sessionId);
         if (!success)
             return NotFound($"Task with id {id} not found");
 
