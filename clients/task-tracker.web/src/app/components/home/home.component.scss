@@ -124,14 +124,16 @@
       flex: 1;
       min-width: 0;
 
-      .task-icon {
-        font-size: 24px;
-        width: 24px;
-        height: 24px;
-        color: var(--mat-sys-outline);
+      .task-complete-btn {
         flex-shrink: 0;
+        
+        mat-icon {
+          font-size: 24px;
+          width: 24px;
+          height: 24px;
+        }
 
-        &.completed-icon {
+        &.completed mat-icon {
           color: var(--mat-sys-primary);
         }
       }
@@ -145,14 +147,6 @@
           text-decoration: line-through;
           color: var(--mat-sys-on-surface-variant);
         }
-      }
-    }
-
-    .task-actions {
-      flex-shrink: 0;
-
-      button {
-        min-width: 120px;
       }
     }
   }
@@ -194,14 +188,6 @@
     .task-content {
       flex-direction: column;
       align-items: flex-start;
-
-      .task-actions {
-        width: 100%;
-
-        button {
-          width: 100%;
-        }
-      }
     }
   }
 }

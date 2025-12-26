@@ -63,30 +63,30 @@
               <mat-card-content>
                 <div class="task-content">
                   <div class="task-info">
-                    <mat-icon class="task-icon" [class.completed-icon]="task.isCompleted">
-                      {{ task.isCompleted ? 'check_circle' : 'radio_button_unchecked' }}
-                    </mat-icon>
-                    <span class="task-title" [class.completed-text]="task.isCompleted">
-                      {{ task.title }}
-                    </span>
-                  </div>
-                  <div class="task-actions">
+                    <!-- Complete button as leading element -->
                     @if (!task.isCompleted) {
                       <button 
-                        mat-raised-button 
+                        mat-icon-button 
                         color="primary"
-                        (click)="completeTask(task.id)">
-                        <mat-icon>done</mat-icon>
-                        Complete
+                        (click)="completeTask(task.id)"
+                        matTooltip="Complete"
+                        matTooltipPosition="above"
+                        class="task-complete-btn">
+                        <mat-icon>radio_button_unchecked</mat-icon>
                       </button>
                     } @else {
                       <button 
-                        mat-stroked-button 
-                        disabled>
-                        <mat-icon>check</mat-icon>
-                        Completed
+                        mat-icon-button 
+                        disabled
+                        matTooltip="Completed"
+                        matTooltipPosition="right"
+                        class="task-complete-btn completed">
+                        <mat-icon>check_circle</mat-icon>
                       </button>
                     }
+                    <span class="task-title" [class.completed-text]="task.isCompleted">
+                      {{ task.title }}
+                    </span>
                   </div>
                 </div>
               </mat-card-content>
