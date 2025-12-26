@@ -4,8 +4,9 @@ namespace TaskTracker.Api.Services;
 
 public interface ITaskService
 {
-    List<TaskItem> GetAllTasks();
-    TaskItem? GetTaskById(int id);
-    TaskItem AddTask(string title);
-    bool CompleteTask(int id);
+    List<TaskItem> GetAllTasks(string sessionId);
+    TaskItem? GetTaskById(int id, string sessionId);
+    TaskItem AddTask(string title, string sessionId);
+    bool CompleteTask(int id, string sessionId);
+    bool DeleteTask(int id, string sessionId);
 }   

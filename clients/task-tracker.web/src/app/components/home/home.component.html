@@ -88,6 +88,17 @@
                       {{ task.title }}
                     </span>
                   </div>
+                  <div class="task-actions">
+                    <button 
+                      mat-icon-button 
+                      color="warn"
+                      (click)="deleteTask(task.id)"
+                      matTooltip="Delete"
+                      matTooltipPosition="above"
+                      class="task-delete-btn">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </div>
                 </div>
               </mat-card-content>
             </mat-card>

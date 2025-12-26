@@ -85,6 +85,18 @@ export class HomeComponent {
   }
 
   /**
+   * Delete a task
+   */
+  deleteTask(id: number): void {
+    this.taskService.deleteTask(id).subscribe({
+      error: (error) => {
+        console.error('Failed to delete task:', error);
+        alert('Failed to delete task. Please try again.');
+      }
+    });
+  }
+
+  /**
    * Track by function for ngFor performance
    */
   trackByTaskId(index: number, task: TaskItem): number {

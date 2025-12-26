@@ -1,42 +1,72 @@
+using System.Collections.Concurrent;
 using TaskTracker.Api.Models;
 
 namespace TaskTracker.Api.Services;
 
 public class TaskService : ITaskService
 {
-    private readonly List<TaskItem> _tasks = new();
-    private int _nextId = 1;
+    // Thread-safe dictionary for session-based task storage
+    private readonly ConcurrentDictionary<string, List<TaskItem>> _sessionTasks = new();
+    private readonly ConcurrentDictionary<string, int> _sessionNextIds = new();
 
-    public List<TaskItem> GetAllTasks()
+    public List<TaskItem> GetAllTasks(string sessionId)
     {
-        return _tasks;
+        // GetOrAdd is thread-safe and atomic
+        return _sessionTasks.GetOrAdd(sessionId, _ => new List<TaskItem>());
     }
 
-    public TaskItem? GetTaskById(int id)
+    public TaskItem? GetTaskById(int id, string sessionId)
     {
-        return _tasks.FirstOrDefault(t => t.Id == id);
+        var tasks = GetAllTasks(sessionId);
+        
+        lock (tasks)
+        {
+            return tasks.FirstOrDefault(t => t.Id == id);
+        }
     }
 
-    public TaskItem AddTask(string title)
+    public TaskItem AddTask(string title, string sessionId)
     {
+        var tasks = _sessionTasks.GetOrAdd(sessionId, _ => new List<TaskItem>());
+        var nextId = _sessionNextIds.AddOrUpdate(sessionId, 1, (_, current) => current + 1);
+        
         var task = new TaskItem
         {
-            Id = _nextId++,
+            Id = nextId,
             Title = title,
             IsCompleted = false
         };
         
-        _tasks.Add(task);
+        // Lock on the specific session's task list for modifications
+        lock (tasks)
+        {
+            tasks.Add(task);
+        }
+        
         return task;
     }
 
-    public bool CompleteTask(int id)
+    public bool CompleteTask(int id, string sessionId)
     {
-        var task = GetTaskById(id);
+        var task = GetTaskById(id, sessionId);
         if (task == null)
             return false;
 
         task.IsCompleted = true;
         return true;
+    }
+
+    public bool DeleteTask(int id, string sessionId)
+    {
+        var tasks = GetAllTasks(sessionId);
+        
+        lock (tasks)
+        {
+            var task = tasks.FirstOrDefault(t => t.Id == id);
+            if (task == null)
+                return false;
+                
+            return tasks.Remove(task);
+        }
     }
 }

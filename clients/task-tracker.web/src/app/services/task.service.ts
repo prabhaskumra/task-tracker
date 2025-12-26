@@ -21,7 +21,7 @@ export class TaskService {
    * GET /tasks - Fetch all tasks from the backend
    */
   getTasks(): Observable<TaskItem[]> {
-    return this.http.get<TaskItem[]>(environment.apiUrl).pipe(
+    return this.http.get<TaskItem[]>(environment.apiUrl, { withCredentials: true }).pipe(
       tap(tasks => this.tasksSubject.next(tasks)),
       catchError(error => {
         console.error('Error fetching tasks:', error);
@@ -36,7 +36,7 @@ export class TaskService {
   addTask(title: string): Observable<TaskItem> {
     const request: CreateTaskRequest = { title };
     
-    return this.http.post<TaskItem>(environment.apiUrl, request).pipe(
+    return this.http.post<TaskItem>(environment.apiUrl, request, { withCredentials: true }).pipe(
       tap(() => this.loadTasks()), // Refresh the list after adding
       catchError(error => {
         console.error('Error adding task:', error);
@@ -49,10 +49,23 @@ export class TaskService {
    * PUT /tasks/{id}/complete - Mark a task as complete
    */
   completeTask(id: number): Observable<void> {
-    return this.http.put<void>(`${environment.apiUrl}/${id}/complete`, {}).pipe(
+    return this.http.put<void>(`${environment.apiUrl}/${id}/complete`, {}, { withCredentials: true }).pipe(
       tap(() => this.loadTasks()), // Refresh the list after completing
       catchError(error => {
         console.error('Error completing task:', error);
+        throw error;
+      })
+    );
+  }
+
+  /**
+   * DELETE /tasks/{id} - Delete a task
+   */
+  deleteTask(id: number): Observable<void> {
+    return this.http.delete<void>(`${environment.apiUrl}/${id}`, { withCredentials: true }).pipe(
+      tap(() => this.loadTasks()), // Refresh the list after deleting
+      catchError(error => {
+        console.error('Error deleting task:', error);
         throw error;
       })
     );
