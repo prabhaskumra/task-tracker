@@ -1,0 +1,46 @@
+@use '@angular/material' as mat;
+
+.welcome-dialog {
+  .dialog-header {
+    text-align: center;
+    padding: 24px 24px 0;
+
+    .welcome-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      color: var(--mat-sys-primary);
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font: var(--mat-sys-headline-medium);
+      margin: 0;
+      color: var(--mat-sys-on-surface);
+    }
+  }
+
+  mat-dialog-content {
+    padding: 24px;
+
+    .welcome-message {
+      font: var(--mat-sys-body-large);
+      text-align: center;
+      color: var(--mat-sys-on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+
+  mat-dialog-actions {
+    padding: 16px 24px 24px;
+    gap: 8px;
+
+    button {
+      mat-icon {
+        margin-right: 4px;
+      }
+    }
+  }
+}
+

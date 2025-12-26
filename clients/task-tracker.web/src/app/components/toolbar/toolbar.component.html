@@ -6,7 +6,7 @@
       <span class="app-name">Task Tracker</span>
     </div>
 
-    <!-- Right: Theme Selector and GitHub -->
+    <!-- Right: Theme Selector, Help, and GitHub -->
     <div class="toolbar-right">
       <!-- Theme Selector -->
       <button mat-icon-button [matMenuTriggerFor]="themeMenu" class="theme-button">
@@ -25,6 +25,11 @@
           </button>
         }
       </mat-menu>
+
+      <!-- Help / Tour Button -->
+      <button mat-icon-button (click)="startTour()" class="help-button" title="Start Tour">
+        <mat-icon>help_outline</mat-icon>
+      </button>
 
       <!-- GitHub Link -->
       <a href="https://github.com/prabhaskumra/task-tracker" target="_blank" mat-icon-button class="github-button">

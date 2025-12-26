@@ -1,0 +1,35 @@
+<div class="tour-overlay" *ngIf="currentStep">
+  <!-- Dark backdrop -->
+  <div class="tour-backdrop"></div>
+  
+  <!-- Spotlight cutout -->
+  <div class="tour-spotlight" 
+       [style.top.px]="spotlightPosition.top"
+       [style.left.px]="spotlightPosition.left"
+       [style.width.px]="spotlightPosition.width"
+       [style.height.px]="spotlightPosition.height">
+  </div>
+
+  <!-- Arrow pointing to element -->
+  <div class="tour-arrow"
+       [style.top.px]="spotlightPosition.top + spotlightPosition.height + 10"
+       [style.left.px]="spotlightPosition.left + spotlightPosition.width / 2">
+    <mat-icon>arrow_drop_down</mat-icon>
+  </div>
+
+  <!-- Tooltip with message -->
+  <div class="tour-tooltip"
+       [style.top.px]="tooltipPosition.top"
+       [style.left.px]="tooltipPosition.left">
+    <div class="tooltip-content">
+      <h3>{{ currentStep.title }}</h3>
+      <p>{{ currentStep.message }}</p>
+      <div class="tooltip-actions">
+        <button mat-button (click)="skip()">Skip Tour</button>
+        <button mat-raised-button color="primary" (click)="next()">
+          Got it!
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

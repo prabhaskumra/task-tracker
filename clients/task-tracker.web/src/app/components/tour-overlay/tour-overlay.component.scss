@@ -1,0 +1,136 @@
+@use '@angular/material' as mat;
+
+.tour-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+
+  .tour-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    animation: fadeIn 0.3s ease-in;
+  }
+
+  .tour-spotlight {
+    position: absolute;
+    background-color: transparent;
+    border-radius: 8px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    animation: pulse 2s ease-in-out infinite;
+    transition: all 0.3s ease;
+  }
+
+  .tour-arrow {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    z-index: 10001;
+    animation: bounce 1s ease-in-out infinite;
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      color: var(--mat-sys-primary);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+  }
+
+  .tour-tooltip {
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: 10001;
+    pointer-events: all;
+    animation: slideUp 0.3s ease-out;
+
+    .tooltip-content {
+      background: var(--mat-sys-surface);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      max-width: 400px;
+      min-width: 300px;
+
+      h3 {
+        font: var(--mat-sys-title-medium);
+        color: var(--mat-sys-on-surface);
+        margin: 0 0 12px 0;
+      }
+
+      p {
+        font: var(--mat-sys-body-medium);
+        color: var(--mat-sys-on-surface-variant);
+        margin: 0 0 20px 0;
+        line-height: 1.5;
+      }
+
+      .tooltip-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.7),
+                0 0 0 0 var(--mat-sys-primary);
+  }
+  50% {
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.7),
+                0 0 0 4px var(--mat-sys-primary);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translate(-50%, -100%);
+  }
+  50% {
+    transform: translate(-50%, calc(-100% - 10px));
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+// Responsive
+@media (max-width: 600px) {
+  .tour-overlay {
+    .tour-tooltip {
+      .tooltip-content {
+        max-width: calc(100vw - 32px);
+        min-width: auto;
+      }
+    }
+  }
+}
+

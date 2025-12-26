@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { ThemeService } from '../../services/theme.service';
+import { TourService } from '../../services/tour.service';
 
 interface ThemeOption {
   value: string;
@@ -27,6 +28,7 @@ interface ThemeOption {
 })
 export class ToolbarComponent {
   private themeService = inject(ThemeService);
+  private tourService = inject(TourService);
 
   themes: ThemeOption[] = [
     { value: 'rose-red', label: 'Rose & Red', primaryColor: '#ff0844', accentColor: '#dc143c' },
@@ -39,5 +41,10 @@ export class ToolbarComponent {
 
   selectTheme(theme: string): void {
     this.themeService.setTheme(theme);
+  }
+
+  startTour(): void {
+    this.tourService.resetTour();
+    this.tourService.startTour();
   }
 }

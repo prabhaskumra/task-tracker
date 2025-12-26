@@ -1,0 +1,21 @@
+<div class="welcome-dialog">
+  <div class="dialog-header">
+    <mat-icon class="welcome-icon">waving_hand</mat-icon>
+    <h2 mat-dialog-title>Welcome to Task Tracker!</h2>
+  </div>
+  
+  <mat-dialog-content>
+    <p class="welcome-message">
+      Manage your tasks efficiently and stay organized. 
+      Would you like a quick tour to get started?
+    </p>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="skip()">Skip</button>
+    <button mat-raised-button color="primary" (click)="startTour()">
+      <mat-icon>explore</mat-icon>
+      Start Tour
+    </button>
+  </mat-dialog-actions>
+</div>
