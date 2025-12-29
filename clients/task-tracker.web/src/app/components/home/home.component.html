@@ -68,64 +68,69 @@
 
   <!-- Task List -->
   <section class="task-list">
-    @if (tasks$ | async; as tasks) {
-      @if (tasks.length === 0) {
-        <!-- Empty State -->
-        <div class="empty-state">
-          <img src="assets/empty-list.svg" alt="No tasks" class="empty-image">
-          <h2>No tasks yet!</h2>
-          <p>Add your first task to get started.</p>
-        </div>
-      } @else {
-        <!-- Task Cards -->
-        <div class="tasks">
-          @for (task of tasks; track trackByTaskId($index, task)) {
-            <mat-card class="task-card" [class.completed]="task.isCompleted">
-              <mat-card-content>
-                <div class="task-content">
-                  <div class="task-info">
-                    <!-- Toggle completion button -->
-                    @if (!task.isCompleted) {
+    @if (isLoading$ | async) {
+      <!-- Loading Spinner -->
+      <app-spinner></app-spinner>
+    } @else {
+      @if (tasks$ | async; as tasks) {
+        @if (tasks.length === 0) {
+          <!-- Empty State -->
+          <div class="empty-state">
+            <img src="assets/empty-list.svg" alt="No tasks" class="empty-image">
+            <h2>No tasks yet!</h2>
+            <p>Add your first task to get started.</p>
+          </div>
+        } @else {
+          <!-- Task Cards -->
+          <div class="tasks">
+            @for (task of tasks; track trackByTaskId($index, task)) {
+              <mat-card class="task-card" [class.completed]="task.isCompleted">
+                <mat-card-content>
+                  <div class="task-content">
+                    <div class="task-info">
+                      <!-- Toggle completion button -->
+                      @if (!task.isCompleted) {
+                        <button 
+                          mat-icon-button 
+                          color="primary"
+                          (click)="toggleTaskCompletion(task.id)"
+                          matTooltip="Mark as complete"
+                          matTooltipPosition="above"
+                          class="task-complete-btn">
+                          <mat-icon>radio_button_unchecked</mat-icon>
+                        </button>
+                      } @else {
+                        <button 
+                          mat-icon-button 
+                          color="accent"
+                          (click)="toggleTaskCompletion(task.id)"
+                          matTooltip="Mark as incomplete"
+                          matTooltipPosition="above"
+                          class="task-complete-btn completed">
+                          <mat-icon>check_circle</mat-icon>
+                        </button>
+                      }
+                      <span class="task-title" [class.completed-text]="task.isCompleted">
+                        {{ task.title }}
+                      </span>
+                    </div>
+                    <div class="task-actions">
                       <button 
                         mat-icon-button 
-                        color="primary"
-                        (click)="toggleTaskCompletion(task.id)"
-                        matTooltip="Mark as complete"
+                        color="warn"
+                        (click)="deleteTask(task.id)"
+                        matTooltip="Delete"
                         matTooltipPosition="above"
-                        class="task-complete-btn">
-                        <mat-icon>radio_button_unchecked</mat-icon>
+                        class="task-delete-btn">
+                        <mat-icon>delete</mat-icon>
                       </button>
-                    } @else {
-                      <button 
-                        mat-icon-button 
-                        color="accent"
-                        (click)="toggleTaskCompletion(task.id)"
-                        matTooltip="Mark as incomplete"
-                        matTooltipPosition="above"
-                        class="task-complete-btn completed">
-                        <mat-icon>check_circle</mat-icon>
-                      </button>
-                    }
-                    <span class="task-title" [class.completed-text]="task.isCompleted">
-                      {{ task.title }}
-                    </span>
+                    </div>
                   </div>
-                  <div class="task-actions">
-                    <button 
-                      mat-icon-button 
-                      color="warn"
-                      (click)="deleteTask(task.id)"
-                      matTooltip="Delete"
-                      matTooltipPosition="above"
-                      class="task-delete-btn">
-                      <mat-icon>delete</mat-icon>
-                    </button>
-                  </div>
-                </div>
-              </mat-card-content>
-            </mat-card>
-          }
-        </div>
+                </mat-card-content>
+              </mat-card>
+            }
+          </div>
+        }
       }
     }
   </section>

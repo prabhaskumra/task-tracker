@@ -9,9 +9,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { TaskService } from '../../services/task.service';
+import { LoadingService } from '../../services/loading.service';
 import { TaskItem } from '../../models/task.model';
 import { Observable, map, combineLatest } from 'rxjs';
 import { BehaviorSubject } from 'rxjs';
+import { SpinnerComponent } from '../spinner/spinner.component';
 
 type TaskFilter = 'all' | 'completed' | 'pending';
 
@@ -32,13 +34,18 @@ interface TaskStats {
     MatFormFieldModule,
     MatIconModule,
     MatBadgeModule,
-    MatTooltipModule
+    MatTooltipModule,
+    SpinnerComponent
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
   private taskService = inject(TaskService);
+  private loadingService = inject(LoadingService);
+  
+  // Expose loading state to template
+  isLoading$ = this.loadingService.isLoading$;
   
   // Filter state
   private filterSubject = new BehaviorSubject<TaskFilter>('all');
@@ -101,11 +108,14 @@ export class HomeComponent {
       return;
     }
 
+    this.loadingService.start();
     this.taskService.addTask(title).subscribe({
       next: () => {
+        this.loadingService.stop();
         this.newTaskTitle = ''; // Clear input after successful add
       },
       error: (error) => {
+        this.loadingService.stop();
         console.error('Failed to add task:', error);
         alert('Failed to add task. Please try again.');
       }
@@ -116,8 +126,13 @@ export class HomeComponent {
    * Toggle task completion status (complete <-> incomplete)
    */
   toggleTaskCompletion(id: number): void {
+    this.loadingService.start();
     this.taskService.completeTask(id).subscribe({
+      next: () => {
+        this.loadingService.stop();
+      },
       error: (error) => {
+        this.loadingService.stop();
         console.error('Failed to toggle task completion:', error);
         alert('Failed to update task. Please try again.');
       }
@@ -128,8 +143,13 @@ export class HomeComponent {
    * Delete a task
    */
   deleteTask(id: number): void {
+    this.loadingService.start();
     this.taskService.deleteTask(id).subscribe({
+      next: () => {
+        this.loadingService.stop();
+      },
       error: (error) => {
+        this.loadingService.stop();
         console.error('Failed to delete task:', error);
         alert('Failed to delete task. Please try again.');
       }

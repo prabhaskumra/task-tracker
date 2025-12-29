@@ -1,0 +1,34 @@
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.spinner {
+  display: block;
+  
+  .dot {
+    fill: var(--mat-sys-primary);
+    stroke: var(--mat-sys-primary);
+    stroke-width: 15;
+    opacity: 1;
+  }
+
+  .dot-2 {
+    opacity: 0.8;
+  }
+
+  .dot-3 {
+    opacity: 0.6;
+  }
+
+  .dot-4 {
+    opacity: 0.4;
+  }
+
+  .dot-5 {
+    opacity: 0.2;
+  }
+}
+

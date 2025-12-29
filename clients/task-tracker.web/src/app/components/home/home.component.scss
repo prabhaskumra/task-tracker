@@ -178,20 +178,37 @@
 // Responsive Design
 @media (max-width: 600px) {
   .container {
-    padding: 16px;
+    padding: 12px;
   }
 
   .header {
+    margin-bottom: 20px;
+
     h1 {
-      font: var(--mat-sys-display-small);
+      font: var(--mat-sys-headline-large);
+      font-size: 1.75rem;
     }
 
     .stats {
       gap: 12px;
 
       .stat-badge {
-        font: var(--mat-sys-label-medium);
-        padding: 6px 12px;
+        font: var(--mat-sys-label-small);
+        padding: 12px 16px;
+        font-size: 0.75rem;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+          transform: translateY(-1px);
+        }
+
+        &:active {
+          transform: translateY(0);
+          box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
       }
     }
   }
@@ -203,13 +220,135 @@
 
       button {
         width: 100%;
+        min-height: 48px;
+      }
+    }
+  }
+
+  .task-list {
+    .empty-state {
+      padding: 40px 20px;
+
+      .empty-image {
+        max-width: 140px;
+      }
+
+      h2 {
+        font-size: 1.25rem;
+      }
+
+      p {
+        font-size: 0.875rem;
+      }
+    }
+
+    .tasks {
+      gap: 8px;
+    }
+  }
+
+  .task-card {
+    mat-card-content {
+      padding: 12px;
+    }
+
+    .task-content {
+      gap: 8px;
+
+      .task-info {
+        .task-complete-btn {
+          min-width: 48px;
+          min-height: 48px;
+          width: 48px;
+          height: 48px;
+
+          mat-icon {
+            font-size: 28px;
+            width: 28px;
+            height: 28px;
+          }
+        }
+
+        .task-title {
+          font: var(--mat-sys-body-medium);
+          font-size: 0.875rem;
+        }
+      }
+
+      .task-actions {
+        .task-delete-btn {
+          min-width: 48px;
+          min-height: 48px;
+          width: 48px;
+          height: 48px;
+
+          mat-icon {
+            font-size: 24px;
+            width: 24px;
+            height: 24px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Extra small devices
+@media (max-width: 480px) {
+  .container {
+    padding: 8px;
+  }
+
+  .header {
+    margin-bottom: 16px;
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      gap: 8px;
+
+      .stat-badge {
+        font-size: 0.7rem;
+        padding: 10px 12px;
+        min-height: 48px;
+      }
+    }
+  }
+
+  .task-list {
+    .empty-state {
+      padding: 30px 16px;
+
+      .empty-image {
+        max-width: 120px;
+      }
+
+      h2 {
+        font-size: 1.125rem;
+      }
+
+      p {
+        font-size: 0.8rem;
       }
     }
   }
 
   .task-card {
+    mat-card-content {
+      padding: 10px;
+    }
+
     .task-content {
-      gap: 8px;
+      .task-info {
+        gap: 8px;
+
+        .task-title {
+          font-size: 0.8rem;
+        }
+      }
     }
   }
 }

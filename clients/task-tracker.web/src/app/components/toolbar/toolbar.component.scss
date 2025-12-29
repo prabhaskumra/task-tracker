@@ -80,8 +80,92 @@
     }
 
     .toolbar-left {
+      gap: 8px;
+
+      .app-logo {
+        width: 24px;
+        height: 24px;
+      }
+
       .app-name {
         font-size: 1rem;
+      }
+    }
+
+    .toolbar-right {
+      gap: 4px;
+
+      .theme-button,
+      .help-button,
+      .github-button {
+        min-width: 48px;
+        min-height: 48px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        mat-icon {
+          font-size: 22px;
+          width: 22px;
+          height: 22px;
+        }
+      }
+
+      .github-button {
+        .github-icon {
+          width: 22px;
+          height: 22px;
+        }
+      }
+    }
+  }
+}
+
+// Extra small devices
+@media (max-width: 480px) {
+  .toolbar {
+    .toolbar-content {
+      padding: 0 4px;
+    }
+
+    .toolbar-left {
+      gap: 6px;
+
+      .app-logo {
+        width: 20px;
+        height: 20px;
+      }
+
+      .app-name {
+        font-size: 0.9rem;
+      }
+    }
+
+    .toolbar-right {
+      gap: 2px;
+
+      .theme-button,
+      .help-button,
+      .github-button {
+        min-width: 44px;
+        min-height: 44px;
+        width: 44px;
+        height: 44px;
+
+        mat-icon {
+          font-size: 20px;
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      .github-button {
+        .github-icon {
+          width: 20px;
+          height: 20px;
+        }
       }
     }
   }
