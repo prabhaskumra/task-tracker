@@ -1,0 +1,61 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Backend (.NET)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-backend",
+      "program": "${workspaceFolder}/backend/task-tracker.api/bin/Debug/net9.0/TaskTracker.Api.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/backend/task-tracker.api",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "sourceFileMap": {
+        "/Views": "${workspaceFolder}/Views"
+      }
+    },
+    {
+      "name": "Launch Frontend (Angular)",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "start-frontend",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/clients/task-tracker.web",
+      "sourceMapPathOverrides": {
+        "webpack:/*": "${webRoot}/*",
+        "/./*": "${webRoot}/*",
+        "/src/*": "${webRoot}/*",
+        "/*": "*",
+        "/./~/*": "${webRoot}/node_modules/*"
+      }
+    },
+    {
+      "name": "Launch Full Stack",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "start-fullstack",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/clients/task-tracker.web",
+      "serverReadyAction": {
+        "pattern": "listening on.+https?://localhost:4200",
+        "uriFormat": "http://localhost:4200",
+        "action": "openExternally"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack (Backend + Frontend)",
+      "configurations": ["Launch Backend (.NET)", "Launch Frontend (Angular)"],
+      "stopAll": true
+    }
+  ]
+}
+
