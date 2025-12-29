@@ -9,37 +9,28 @@ namespace TaskTracker.Api.Controllers;
 public class TasksController : ControllerBase
 {
     private readonly ITaskService _taskService;
-    private readonly ILogger<TasksController> _logger;
 
-    public TasksController(ITaskService taskService, ILogger<TasksController> logger)
+    public TasksController(ITaskService taskService)
     {
         _taskService = taskService;
-        _logger = logger;
     }
 
-    /// <summary>
-    /// Helper method to extract the session ID from the current HTTP context
-    /// Uses custom header if available, otherwise falls back to session
-    /// </summary>
-    private string GetSessionId()
+    private string GetClientId()
     {
-        // Try to get client ID from custom header first (more reliable than cookies)
         if (HttpContext.Request.Headers.TryGetValue("X-Client-ID", out var clientId) && !string.IsNullOrEmpty(clientId))
         {
             return clientId.ToString();
         }
         
-        // Fallback to session cookie
-        HttpContext.Session.SetString("init", "true");
-        return HttpContext.Session.Id;
+        throw new InvalidOperationException("X-Client-ID header is required");
     }
 
     // GET /tasks
     [HttpGet]
     public IActionResult GetAllTasks()
     {
-        var sessionId = GetSessionId();
-        var tasks = _taskService.GetAllTasks(sessionId);
+        var clientId = GetClientId();
+        var tasks = _taskService.GetAllTasks(clientId);
         return Ok(tasks);
     }
 
@@ -50,8 +41,8 @@ public class TasksController : ControllerBase
         if (string.IsNullOrWhiteSpace(dto.Title))
             return BadRequest("Title is required");
 
-        var sessionId = GetSessionId();
-        var task = _taskService.AddTask(dto.Title, sessionId);
+        var clientId = GetClientId();
+        var task = _taskService.AddTask(dto.Title, clientId);
         return CreatedAtAction(nameof(GetAllTasks), new { id = task.Id }, task);
     }
 
@@ -59,8 +50,8 @@ public class TasksController : ControllerBase
     [HttpPut("{id}/complete")]
     public IActionResult CompleteTask(int id)
     {
-        var sessionId = GetSessionId();
-        var success = _taskService.ToggleTaskCompletion(id, sessionId);
+        var clientId = GetClientId();
+        var success = _taskService.ToggleTaskCompletion(id, clientId);
         
         if (!success)
             return NotFound($"Task with id {id} not found");
@@ -72,8 +63,8 @@ public class TasksController : ControllerBase
     [HttpDelete("{id}")]
     public IActionResult DeleteTask(int id)
     {
-        var sessionId = GetSessionId();
-        var success = _taskService.DeleteTask(id, sessionId);
+        var clientId = GetClientId();
+        var success = _taskService.DeleteTask(id, clientId);
         
         if (!success)
             return NotFound($"Task with id {id} not found");

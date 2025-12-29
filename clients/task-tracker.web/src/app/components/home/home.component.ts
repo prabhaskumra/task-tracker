@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
@@ -40,12 +40,25 @@ interface TaskStats {
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
   private taskService = inject(TaskService);
   private loadingService = inject(LoadingService);
   
   // Expose loading state to template
   isLoading$ = this.loadingService.isLoading$;
+
+  ngOnInit(): void {
+    // Show spinner for initial task load
+    this.loadingService.start();
+    this.taskService.getTasks().subscribe({
+      next: () => {
+        this.loadingService.stop();
+      },
+      error: () => {
+        this.loadingService.stop();
+      }
+    });
+  }
   
   // Filter state
   private filterSubject = new BehaviorSubject<TaskFilter>('all');

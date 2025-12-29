@@ -15,16 +15,6 @@ public class TaskService : ITaskService
         return _sessionTasks.GetOrAdd(sessionId, _ => new List<TaskItem>());
     }
 
-    public TaskItem? GetTaskById(int id, string sessionId)
-    {
-        var tasks = GetAllTasks(sessionId);
-        
-        lock (tasks)
-        {
-            return tasks.FirstOrDefault(t => t.Id == id);
-        }
-    }
-
     public TaskItem AddTask(string title, string sessionId)
     {
         var tasks = _sessionTasks.GetOrAdd(sessionId, _ => new List<TaskItem>());
@@ -49,13 +39,18 @@ public class TaskService : ITaskService
 
     public bool ToggleTaskCompletion(int id, string sessionId)
     {
-        var task = GetTaskById(id, sessionId);
-        if (task == null)
-            return false;
+        var tasks = GetAllTasks(sessionId);
+        
+        lock (tasks)
+        {
+            var task = tasks.FirstOrDefault(t => t.Id == id);
+            if (task == null)
+                return false;
 
-        // Toggle between completed and incomplete
-        task.IsCompleted = !task.IsCompleted;
-        return true;
+            // Toggle between completed and incomplete
+            task.IsCompleted = !task.IsCompleted;
+            return true;
+        }
     }
 
     public bool DeleteTask(int id, string sessionId)
